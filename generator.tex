@@ -1,0 +1,71 @@
+\documentclass[11pt, letterpaper]{article}
+
+% --- Margins & Spacing ---
+\usepackage[
+    top=0.8in,
+    bottom=0.8in,
+    left=0.75in,
+    right=0.75in
+]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Math & Layout Packages ---
+\usepackage{amsmath, amssymb}
+\usepackage{tcolorbox} 
+
+% --- Colors (From your main book's Desmos palette) ---
+\usepackage{xcolor}
+\definecolor{desmosBlue}{HTML}{2D70B3}
+\definecolor{desmosRed}{HTML}{C74440}
+\definecolor{desmosGreen}{HTML}{388C46}
+\definecolor{lightGray}{HTML}{F4F5F6}
+\definecolor{lightBlue}{HTML}{E8F0F8}
+
+% --- Graphics & Plotting ---
+\usepackage{tikz}
+\usepackage{pgfplots}
+\tikzset{up/.style={anchor=south}, down/.style={anchor=north}}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{calc, arrows.meta}
+\usepackage{tabularx}
+
+
+% --- Answer Choices List (A, B, C, D) ---
+% Must be defined here so bank files can use \begin{answers}
+\usepackage{enumitem}
+\newlist{answers}{enumerate}{3}
+\setlist[answers]{
+    label=\Alph*),
+    leftmargin=*,
+    itemsep=5pt,
+    parsep=0pt,
+    topsep=5pt,
+    align=left
+}
+
+% --- Question Bank Setup (exsheets) ---
+\usepackage{exsheets}
+
+\SetupExSheets{
+  question/name = Question,
+  solution/name = Solution,
+  solution/print = true,
+  solution/headings = runin
+}
+
+\DeclareInstance{exsheets-heading}{runin}{default}{
+  subtitle-format = ,
+  number-format = ,
+}
+
+\begin{document}
+
+% --- Load all 4 domain banks ---
+\input{banks/algebra.tex}
+\input{banks/advanced_math.tex}
+\input{banks/prob_data.tex}
+\input{banks/geometry_trig.tex}
+
+\end{document}
